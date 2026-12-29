@@ -228,18 +228,39 @@ def _wegstein(x, gx, previo):
     return tuple(out)
 
 
+def _candidato_fijo(biblioteca, firma, d50c, feed, uf, rs, rl, reserva, dP_rango, escalado_sqrt):
+    """Evalúa el diseño FIJO (marca, modelo, n) con los caudales/Cv actuales, sin filtro de tolerancia. None si ese n ya no cae en el rango de ΔP."""
+    marca, modelo, n = firma
+    ents = [b for b in biblioteca if b.get("marca") == marca and b.get("modelo") == modelo]
+    if not ents:
+        return None
+    p = proponer_bateria(d50c, feed["q_Ls"], feed["cv_pct"], rs, rl, ents, reserva, 1.0, n_max=max(n, 1), q_uf_Ls=uf["q_Ls"],
+                         dP_rango=dP_rango, escalado_sqrt=escalado_sqrt)
+    return next((c for c in p["candidatos"] if c["n_operando"] == n), None)
+
+
 def _un_diseno(caso, reg, d50c1, d50c2, biblioteca, reserva, tolerancia, dP_rango, escalado_sqrt, max_iter, tol_conv):
-    """Iteración: los cortes REALES de los candidatos cambian caudales y Cv de cada batería, que cambian el d50c de aplicación y la selección."""
+    """Iteración: los cortes REALES de los candidatos cambian caudales y Cv de cada batería, que cambian el d50c de aplicación y la selección.
+    La selección es DISCRETA (modelo, n entero): puede oscilar entre dos diseños (ciclo límite) sin que exista punto fijo. Si se detecta un ciclo,
+    se FIJA el diseño (modelo, n) de ambas baterías y se sigue iterando solo los cortes (mapa continuo); el resultado marca 'congelado'."""
     rs, rl = caso["rho_s"], caso["rho_l"]
     cortes = (d50c1, d50c2)
     historial, convergio, props, sol, previo = [], False, {}, None, None
+    firmas, congelado = [], None
     for it in range(1, max_iter + 1):
         sol = circ.resolver_circuito(caso, *cortes)
         cor = sol["corrientes"]
         props = {}
-        for nom, feed, uf, d50c in (("bateria1", "US", "UF1", d50c1), ("bateria2", "OF1", "UF2", d50c2)):
+        for idx, (nom, feed, uf, d50c) in enumerate((("bateria1", "US", "UF1", d50c1), ("bateria2", "OF1", "UF2", d50c2))):
             p = proponer_bateria(d50c, cor[feed]["q_Ls"], cor[feed]["cv_pct"], rs, rl, biblioteca, reserva, tolerancia,
                                  q_uf_Ls=cor[uf]["q_Ls"], dP_rango=dP_rango, escalado_sqrt=escalado_sqrt)
+            if congelado is not None:
+                fijo = _candidato_fijo(biblioteca, congelado[idx], d50c, cor[feed], cor[uf], rs, rl, reserva, dP_rango, escalado_sqrt)
+                if fijo is None:              # el diseño fijado ya no es evaluable: se abandona el congelado (queda sin converger)
+                    congelado = None
+                else:
+                    fijo["desviacion"] = (fijo["d50c_real_um"] - d50c) / d50c
+                    p["candidatos"] = [fijo] + [c for c in p["candidatos"] if (c["marca"], c["modelo"], c["n_operando"]) != congelado[idx]]
             p["alimentacion"] = {"q_Ls": cor[feed]["q_Ls"], "cv_pct": cor[feed]["cv_pct"], "cw_pct": cor[feed]["cw_pct"], "s_th": cor[feed]["s_th"]}
             p["underflow"] = {"q_Ls": cor[uf]["q_Ls"], "cw_pct": cor[uf]["cw_pct"], "cv_pct": cor[uf]["cv_pct"]}
             props[nom] = p
@@ -248,11 +269,16 @@ def _un_diseno(caso, reg, d50c1, d50c2, biblioteca, reserva, tolerancia, dP_rang
             break
         nuevos = tuple(p["candidatos"][0]["d50c_real_um"] for p in props.values())
         delta = max(abs(nuevos[i] - cortes[i]) / cortes[i] for i in range(2))
-        historial.append({"iter": it, "cortes": cortes, "nuevos": nuevos, "delta_rel": delta,
-                          "firma": tuple((p["candidatos"][0]["modelo"], p["candidatos"][0]["n_operando"]) for p in props.values())})
+        firma = tuple((p["candidatos"][0]["marca"], p["candidatos"][0]["modelo"], p["candidatos"][0]["n_operando"]) for p in props.values())
+        historial.append({"iter": it, "cortes": cortes, "nuevos": nuevos, "delta_rel": delta, "firma": tuple((f[1], f[2]) for f in firma),
+                          "congelado": congelado is not None})
         if delta < tol_conv:
             convergio = True
             break
+        if congelado is None and firmas and firma != firmas[-1] and firma in firmas[:-1]:
+            congelado = firma                 # ciclo detectado: fijar este diseño y seguir solo con los cortes
+            previo = None
+        firmas.append(firma)
         cortes = _wegstein(cortes, nuevos, previo)
         previo = (historial[-1]["cortes"], nuevos)
     return sol, props, cortes, historial, convergio
@@ -283,9 +309,18 @@ def disenar_circuito(parcial, d50c1_um, d50c2_um, biblioteca, reserva=0.20, tole
                 "completo": all(p["candidatos"] for p in props.values())})
     res["solucion_objetivo"] = sol
     res["solucion_real"] = sol if res["completo"] else None
+    if res["completo"] and conv and any(h.get("congelado") for h in hist):
+        res["avisos"].append("SELECCIÓN DISCRETA OSCILANTE: al elegir el ciclón y el n entero el diseño saltaba entre dos configuraciones (ciclo límite, sin punto fijo). "
+                             "Se FIJÓ el diseño de ambas baterías y se convergió solo en los cortes. Revise que la desviación respecto al corte buscado sea aceptable.")
+        for nom, p in props.items():
+            c0 = p["candidatos"][0]
+            if abs(c0["desviacion"]) > tolerancia:
+                res["avisos"].append(f"{nom}: el diseño fijado desvía {c0['desviacion']:+.0%} del corte buscado, FUERA de la tolerancia {tolerancia:g}")
     if res["completo"] and not conv:
-        res["avisos"].append(f"El diseño NO convergió en {max_iter} iteraciones (último cambio relativo de corte {hist[-1]['delta_rel']:.2e}): "
-                             "los caudales y Cv de diseño no coinciden con los de la solución final")
+        res["avisos"].append(f"*** El diseño NO convergió en {max_iter} iteraciones (último cambio relativo de corte {hist[-1]['delta_rel']:.2e}). *** "
+                             "Los cortes con que se resolvió el circuito no coinciden con los de los ciclones elegidos, así que los caudales y Cv de diseño de las baterías "
+                             "NO son consistentes con el balance mostrado. El balance «cierra» igual (cierra para cualquier valor de los cortes: no prueba consistencia). "
+                             "Causa habitual: la selección discreta (modelo, n entero) oscila. NO use estos diámetros: amplíe la biblioteca/tolerancia o ingrese cotizaciones.")
     res["avisos"].extend(sol["avisos"])
     for p in props.values():
         c0 = p["candidatos"][0] if p["candidatos"] else None

@@ -5,3 +5,7 @@ __pycache__/
 *.egg-info/
 resultado*.json
 .venv/
+desaguado/_version.py
+build/
+dist/
+*.spec

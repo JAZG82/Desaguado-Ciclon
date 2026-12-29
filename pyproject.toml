@@ -7,7 +7,7 @@ dependencies = ["numpy"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
-gui = ["PySide6"]
+gui = ["PySide6-Essentials>=6.6"]
 
 [project.scripts]
 desaguado = "desaguado.cli:main"

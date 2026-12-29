@@ -14,6 +14,11 @@ from ..calculo import calcular_desaguado
 from ..circuito import ErrorDeDiseno
 from . import modelo as mo
 
+try:
+    from .._version import VERSION      # lo escribe el CI (no se versiona)
+except ImportError:
+    VERSION = "desarrollo"
+
 # paleta tomada de psd_app.py (tema oscuro)
 INK, INK2, GRID, SURFACE = "#f2f2f0", "#c9c8c3", "#3d3d3a", "#1a1a19"
 ROJO_FONDO, ROJO_LETRA = "#c62828", "#ffeb3b"        # ESTADO_ALTA de psd_app
@@ -81,7 +86,7 @@ def _ajustar_alto(t):
 class VentanaPrincipal(QMainWindow):
     def __init__(self, estado=None):
         super().__init__()
-        self.setWindowTitle("Desaguador-Ciclón — preselección PRELIMINAR")
+        self.setWindowTitle(f"Desaguador-Ciclón {VERSION} — preselección PRELIMINAR")
         self.resize(1180, 820)
         self.estado = estado or mo.Estado()
         self.resultado = None
@@ -386,6 +391,14 @@ class VentanaPrincipal(QMainWindow):
         mot = res.get("motivos_preliminar", [])
         self.lbl_banner.setText(f"<b style='color:{ROJO_LETRA}; background:{ROJO_FONDO}'>&nbsp;RESULTADO PRELIMINAR — NO usar para decidir compra.&nbsp;</b> "
                                 f"Motivos: {esc('; '.join(mot))}.")
+        if not res.get("convergio"):
+            cajaconv = self._texto(
+                "<b>⚠ EL DISEÑO NO CONVERGIÓ.</b> Los cortes con que se resolvió el circuito NO coinciden con los de los ciclones elegidos: los caudales y Cv de diseño de las "
+                "baterías <b>no son consistentes</b> con el balance que se muestra. <b>El balance «cierra» igual</b> (cierra para cualquier valor de los cortes: no prueba "
+                "consistencia). Causa habitual: la selección discreta (modelo, n entero) oscila. <b>No use estos diámetros</b>; amplíe la biblioteca, la tolerancia o ingrese cotizaciones.")
+            cajaconv.setStyleSheet(f"border:2px solid {ROJO_FONDO}; background:{ROJO_FONDO}; color:{ROJO_LETRA}; padding:6px; font-size:13px;")
+        elif any(h.get("congelado") for h in res["historial"]):
+            self._texto("<b>Nota:</b> la selección oscilaba entre dos diseños; se FIJÓ el diseño de ambas baterías y se convergió solo en los cortes (ver avisos).", NARANJA)
         o = res["objetivo_jorge"]
         self._titulo("Objetivo del circuito")
         self._texto(f"% sólidos del <b>OF2</b> (2ª batería, vuelve a planta; objetivo: el menor): <b>{o['cw_of2_pct']:.1f} %</b> &nbsp;|&nbsp; "
@@ -407,7 +420,7 @@ class VentanaPrincipal(QMainWindow):
         self.lay_res.addWidget(t)
         bg = res.get("balance_global")
         if bg:
-            self._texto(("Balance global de sólidos y agua: <b style='color:%s'>cierra</b>" % VERDE) if bg["cierra"] else
+            self._texto(("Balance global de sólidos y agua: <b style='color:%s'>cierra</b> (por construcción: no prueba que el diseño haya convergido)" % VERDE) if bg["cierra"] else
                         "<b style='color:#ef5350'>El balance global NO cierra</b> (déficit sólidos %.3g, agua %.3g t/h)" % (bg["deficit_solidos_th"], bg["deficit_agua_th"]))
         self._texto(f"Carga circulante UF1 {sol['carga_circulante_UF1_pct']:.0f} %, UF2 {sol['carga_circulante_UF2_pct']:.0f} %. Los % de sólidos de UF1/UF2 resultan de "
                     "Rf y m supuestos, NO de la geometría del ápex: son una alerta, no un resultado.")
@@ -488,7 +501,7 @@ class VentanaPrincipal(QMainWindow):
     def _calculo_listo(self, res):
         self.mostrar_resultado(res)
         self.tabs.setCurrentWidget(self.pag_resultados)
-        self.statusBar().showMessage("Listo (PRELIMINAR)." if res.get("ok") else "Cálculo no realizado: ver errores.")
+        self.statusBar().showMessage(("Listo (PRELIMINAR)." if res.get("convergio") else "ATENCIÓN: el diseño NO convergió; no use los diámetros.") if res.get("ok") else "Cálculo no realizado: ver errores.")
 
     def _hilo_termino(self):
         self.btn_calc.setEnabled(True)
@@ -576,6 +589,8 @@ class VentanaPrincipal(QMainWindow):
         self._cargando = False
 
     def _avisos_cot(self, c):
+        if mo.fila_cotizacion_vacia(c):
+            return "fila vacía (se ignora)"
         try:
             e = entrada_desde_cotizacion({k: c[k] for k in ("marca", "modelo", "Dc_mm", "dP_psi", "Q_m3h") if c.get(k) not in (None, "")})
             return " ".join(e["avisos"]) or "ok"
@@ -625,7 +640,7 @@ class VentanaPrincipal(QMainWindow):
         self._validar()
 
     def agregar_cotizacion(self):
-        self.estado.cotizaciones.append({"marca": "", "modelo": "", "Dc_mm": 250.0, "dP_psi": 7.25, "Q_m3h": 36.0})
+        self.estado.cotizaciones.append({"marca": "", "modelo": "", "Dc_mm": "", "dP_psi": "", "Q_m3h": ""})      # fila vacía: sin valores de ejemplo
         self._poblar_biblioteca()
 
     def quitar_cotizacion(self):
@@ -723,6 +738,21 @@ class VentanaPrincipal(QMainWindow):
         if self._hilo is not None and self._hilo.isRunning():
             self._hilo.wait(120000)
         super().closeEvent(ev)
+
+
+def humo():
+    """Prueba de humo (CI): crea la ventana, calcula el caso demo con ciclones FICTICIOS y confirma un resultado completo. Devuelve el código de salida."""
+    app = QApplication.instance() or QApplication(sys.argv[:1])
+    w = VentanaPrincipal()
+    w.agregar_demo()
+    w.calcular()
+    res = w.esperar_calculo()
+    base_ok = w._n_base > 0            # la biblioteca de datos (biblioteca/ciclones.json) se encontró: comprueba el empaquetado
+    ok = bool(res and res.get("ok") and res.get("completo") and res.get("convergio") and w.lbl_banner.text() and base_ok)
+    w.close()
+    del app
+    print(f"HUMO OK (versión {VERSION})" if ok else f"HUMO FALLA: {(res or {}).get('errores') or ('biblioteca base no encontrada' if not base_ok else 'resultado incompleto o sin convergencia')}")
+    return 0 if ok else 1
 
 
 def main(argv=None):

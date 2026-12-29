@@ -210,6 +210,8 @@ def test_biblioteca_cotizaciones_y_ciclones(win):
     assert n0 >= 20 and win.tab_lib.item(0, 8).text().startswith("no")                  # base sin curva: no utilizable
     win.agregar_cotizacion()
     assert win.tab_cot.rowCount() == 1
+    for j, v in ((2, "250"), (3, "7,25"), (4, "36")):
+        win.tab_cot.item(0, j).setText(v)
     win.tab_cot.item(0, 0).setText("Krebs")
     win.tab_cot.item(0, 1).setText("gMAX")
     win.tab_cot.item(0, 2).setText("25")                                                # 25 mm: sospechoso
@@ -259,3 +261,75 @@ def test_capturas(win, tmp_path):
     win.esperar_calculo()
     win.grab().save("/tmp/gui_resultados.png")
     assert Path("/tmp/gui_resultados.png").stat().st_size > 10000
+
+
+# ---------------- ronda 4: convergencia, cotización vacía, versión, humo
+def test_defectos_de_la_gui_con_demo_convergen_y_son_los_del_nucleo():
+    """Con los defectos del núcleo (tolerancia 0,15, ΔP 40-70) y los DEMO la selección discreta oscilaba (n=4/5): ahora se fija y converge."""
+    from desaguado import calcular_desaguado
+    e = mo.Estado()
+    e.extras = mo.ciclones_demo()
+    e.sensibilidad = False
+    r = calcular_desaguado(e.a_entradas())
+    assert r["ok"] and r["completo"] and r["convergio"] and any(h.get("congelado") for h in r["historial"])
+    assert any("SELECCIÓN DISCRETA OSCILANTE" in a for a in r["avisos"])
+    for b in r["baterias"].values():
+        assert abs(b["candidatos"][0]["desviacion"]) <= 0.15
+    assert r["parametros_diseno"]["tolerancia"] == 0.15 and tuple(r["parametros_diseno"]["dP_rango"]) == (40.0, 70.0)
+
+
+def test_aviso_de_no_convergencia_explica_que_el_balance_cierra_igual():
+    from desaguado import dimensionamiento as dm
+    from tests.test_diseno_robusto import BIB
+    r = dm.disenar_circuito({}, 150.0, 60.0, BIB, tolerancia=0.9, dP_rango=(30.0, 90.0), con_sensibilidad=False, max_iter=1)
+    av = " ".join(r["avisos"])
+    assert "NO convergió" in av and "cierra" in av and "NO use estos diámetros" in av
+
+
+def test_gui_muestra_cuadro_rojo_si_no_converge(win):
+    from desaguado import dimensionamiento as dm
+    from tests.test_diseno_robusto import BIB
+    r = dm.disenar_circuito({}, 150.0, 60.0, BIB, tolerancia=0.9, dP_rango=(30.0, 90.0), con_sensibilidad=False, max_iter=1)
+    from desaguado import calcular_desaguado
+    e = mo.Estado()
+    e.extras = mo.ciclones_demo()
+    e.poner("diseno.max_iter", 1)
+    e.poner("diseno.tolerancia", 0.9)
+    e.sensibilidad = False
+    res = calcular_desaguado(e.a_entradas())
+    assert res["ok"] and not res["convergio"] and r is not None
+    win.mostrar_resultado(res)
+    txt = " ".join(lb.text() for lb in win.cont_res.findChildren(QtWidgets.QLabel))
+    assert "EL DISEÑO NO CONVERGIÓ" in txt and "cierra» igual" in txt and "No use estos diámetros" in txt
+
+
+def test_cotizacion_nueva_vacia_y_no_viaja(win):
+    win.agregar_cotizacion()
+    assert win.tab_cot.rowCount() == 1 and all(win.tab_cot.item(0, j).text() == "" for j in range(5))
+    assert "vacía" in win.tab_cot.item(0, 5).text()
+    assert "biblioteca" not in win.estado.a_entradas() and mo.validar(win.estado) == []
+    win.tab_cot.item(0, 2).setText("250")
+    assert win.estado.a_entradas()["biblioteca"]["cotizaciones"][0]["Dc_mm"] == 250.0       # parcial: viaja y el núcleo la rechaza con mensaje
+    assert mo.validar(win.estado)
+
+
+def test_titulo_con_version_y_humo(win, monkeypatch, capsys):
+    import desaguado.gui.ventana as v
+    assert v.VERSION in win.windowTitle()
+    assert v.humo() == 0
+    assert "HUMO OK" in capsys.readouterr().out
+
+
+def test_launcher_humo_subproceso():
+    env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
+    r = subprocess.run([sys.executable, str(RAIZ / "desaguado_app.py"), "--humo"], capture_output=True, text=True, cwd=RAIZ, env=env, timeout=120)
+    assert r.returncode == 0 and "HUMO OK" in r.stdout, r.stdout + r.stderr
+
+
+def test_ci_workflow_y_gitignore():
+    import yaml
+    wf = yaml.safe_load((RAIZ / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8"))
+    assert "build" in wf["jobs"]
+    txt = (RAIZ / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
+    assert '"PySide6-Essentials>=6.6"' in txt and "desaguado_app.py --humo" in txt
+    assert "desaguado/_version.py" in (RAIZ / ".gitignore").read_text(encoding="utf-8")

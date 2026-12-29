@@ -80,6 +80,10 @@ def granulometria_defecto():
     return {"tamanos_um": list(tam), "pct": list(pct)}
 
 
+def fila_cotizacion_vacia(c):
+    return all(str(c.get(k, "")).strip() == "" for k in ("marca", "modelo", "Dc_mm", "dP_psi", "Q_m3h"))
+
+
 class Estado:
     """Valores mostrados + marca de DATO por campo. Todo parte imputado (valor por defecto, es_dato=False)."""
 
@@ -130,7 +134,9 @@ class Estado:
         if self.extras:
             b["extras"] = list(self.extras)
         if self.cotizaciones:
-            b["cotizaciones"] = [dict(c) for c in self.cotizaciones]
+            llenas = [dict(c) for c in self.cotizaciones if not fila_cotizacion_vacia(c)]       # las filas vacías no viajan
+            if llenas:
+                b["cotizaciones"] = llenas
         if b:
             e["biblioteca"] = b
         return e
@@ -221,6 +227,12 @@ def validar(estado):
     from ..calculo import CLAVES_CASO
     e = estado.a_entradas()
     errs = validar_entradas(e)
+    from ..biblioteca import entrada_desde_cotizacion
+    for c in (e.get("biblioteca") or {}).get("cotizaciones", []):
+        try:
+            entrada_desde_cotizacion({k: v for k, v in c.items() if v not in (None, "")})
+        except circ.ErrorDeDiseno as ex:
+            errs.append(str(ex))
     if not errs:
         parcial = {k: e[k] for k in CLAVES_CASO if k in e}
         parcial.update(e.get("caso") or {})
