@@ -4,164 +4,164 @@
   "extras": [
    {
     "marca": "DEMO",
-    "modelo": "DEMO-15",
+    "modelo": "DEMO-A",
     "Dc_cm": 15.0,
     "factor_geom": 1.0,
     "capacidad": [
      {
       "dP_kPa": 30,
-      "Q_Ls": 2.684
+      "Q_Ls": 2.1088
      },
      {
       "dP_kPa": 50,
-      "Q_Ls": 3.465
+      "Q_Ls": 2.7225
      },
      {
       "dP_kPa": 90,
-      "Q_Ls": 4.6488
+      "Q_Ls": 3.6526
      }
     ],
     "estado": "S",
     "fixture": true,
-    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+    "fuente": "FICTICIO: ciclón inventado, capacidad ∝ Dc² (0,0121 L/s/cm² a 50 kPa); NO es dato de fabricante ni reproduce ningún catálogo"
    },
    {
     "marca": "DEMO",
-    "modelo": "DEMO-20",
+    "modelo": "DEMO-B",
     "Dc_cm": 20.0,
     "factor_geom": 1.0,
     "capacidad": [
      {
       "dP_kPa": 30,
-      "Q_Ls": 4.7715
+      "Q_Ls": 3.749
      },
      {
       "dP_kPa": 50,
-      "Q_Ls": 6.16
+      "Q_Ls": 4.84
      },
      {
       "dP_kPa": 90,
-      "Q_Ls": 8.2645
+      "Q_Ls": 6.4935
      }
     ],
     "estado": "S",
     "fixture": true,
-    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+    "fuente": "FICTICIO: ciclón inventado, capacidad ∝ Dc² (0,0121 L/s/cm² a 50 kPa); NO es dato de fabricante ni reproduce ningún catálogo"
    },
    {
     "marca": "DEMO",
-    "modelo": "DEMO-25",
+    "modelo": "DEMO-C",
     "Dc_cm": 25.0,
     "factor_geom": 1.0,
     "capacidad": [
      {
       "dP_kPa": 30,
-      "Q_Ls": 7.4555
+      "Q_Ls": 5.8579
      },
      {
       "dP_kPa": 50,
-      "Q_Ls": 9.625
+      "Q_Ls": 7.5625
      },
      {
       "dP_kPa": 90,
-      "Q_Ls": 12.9133
+      "Q_Ls": 10.1462
      }
     ],
     "estado": "S",
     "fixture": true,
-    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+    "fuente": "FICTICIO: ciclón inventado, capacidad ∝ Dc² (0,0121 L/s/cm² a 50 kPa); NO es dato de fabricante ni reproduce ningún catálogo"
    },
    {
     "marca": "DEMO",
-    "modelo": "DEMO-30",
+    "modelo": "DEMO-D",
     "Dc_cm": 30.0,
     "factor_geom": 1.0,
     "capacidad": [
      {
       "dP_kPa": 30,
-      "Q_Ls": 10.7359
+      "Q_Ls": 8.4354
      },
      {
       "dP_kPa": 50,
-      "Q_Ls": 13.86
+      "Q_Ls": 10.89
      },
      {
       "dP_kPa": 90,
-      "Q_Ls": 18.5951
+      "Q_Ls": 14.6105
      }
     ],
     "estado": "S",
     "fixture": true,
-    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+    "fuente": "FICTICIO: ciclón inventado, capacidad ∝ Dc² (0,0121 L/s/cm² a 50 kPa); NO es dato de fabricante ni reproduce ningún catálogo"
    },
    {
     "marca": "DEMO",
-    "modelo": "DEMO-40",
+    "modelo": "DEMO-E",
     "Dc_cm": 40.0,
     "factor_geom": 1.0,
     "capacidad": [
      {
       "dP_kPa": 30,
-      "Q_Ls": 19.0861
+      "Q_Ls": 14.9962
      },
      {
       "dP_kPa": 50,
-      "Q_Ls": 24.64
+      "Q_Ls": 19.36
      },
      {
       "dP_kPa": 90,
-      "Q_Ls": 33.058
+      "Q_Ls": 25.9742
      }
     ],
     "estado": "S",
     "fixture": true,
-    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+    "fuente": "FICTICIO: ciclón inventado, capacidad ∝ Dc² (0,0121 L/s/cm² a 50 kPa); NO es dato de fabricante ni reproduce ningún catálogo"
    },
    {
     "marca": "DEMO",
-    "modelo": "DEMO-51",
+    "modelo": "DEMO-F",
     "Dc_cm": 51.0,
     "factor_geom": 1.0,
     "capacidad": [
      {
       "dP_kPa": 30,
-      "Q_Ls": 31.0268
+      "Q_Ls": 24.3782
      },
      {
       "dP_kPa": 50,
-      "Q_Ls": 40.0554
+      "Q_Ls": 31.4721
      },
      {
       "dP_kPa": 90,
-      "Q_Ls": 53.74
+      "Q_Ls": 42.2243
      }
     ],
     "estado": "S",
     "fixture": true,
-    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+    "fuente": "FICTICIO: ciclón inventado, capacidad ∝ Dc² (0,0121 L/s/cm² a 50 kPa); NO es dato de fabricante ni reproduce ningún catálogo"
    },
    {
     "marca": "DEMO",
-    "modelo": "DEMO-61",
+    "modelo": "DEMO-G",
     "Dc_cm": 61.0,
     "factor_geom": 1.0,
     "capacidad": [
      {
       "dP_kPa": 30,
-      "Q_Ls": 44.387
+      "Q_Ls": 34.8755
      },
      {
       "dP_kPa": 50,
-      "Q_Ls": 57.3034
+      "Q_Ls": 45.0241
      },
      {
       "dP_kPa": 90,
-      "Q_Ls": 76.8806
+      "Q_Ls": 60.4062
      }
     ],
     "estado": "S",
     "fixture": true,
-    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+    "fuente": "FICTICIO: ciclón inventado, capacidad ∝ Dc² (0,0121 L/s/cm² a 50 kPa); NO es dato de fabricante ni reproduce ningún catálogo"
    }
   ],
   "cotizaciones": []
@@ -177,7 +177,8 @@
    30,
    90
   ],
-  "escalado_sqrt": false
+  "escalado_sqrt": false,
+  "max_iter": 50
  },
  "caso": {
   "cw_over_pct": 65.0

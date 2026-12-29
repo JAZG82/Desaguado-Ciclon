@@ -1,5 +1,5 @@
 """Ruta Nageswararao (Bond), copiada sin cambios de fórmula desde ciclones-nageswararao (554b51e). Contrato SI en entrada.py."""
-from .entrada import *  # noqa: F401,F403
+from . import entrada  # noqa: F401
 from .nageswararao import (  # noqa: F401
     Geometria, Exponentes, Constantes, Calibracion, ErrorEntrada, ResultadoNoFisico,
     ESTADO_EXPONENTES, PRESET_DEFECTO, PRESET_SYSCAD, PRESET_ELPILON, analizar_exponentes,

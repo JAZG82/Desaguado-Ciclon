@@ -162,7 +162,13 @@ def proponer_bateria(d50c_app_um, q_alim_Ls, cv_f_pct, rho_s, rho_l, biblioteca,
                 r_ = calc_fn(q_alim_Ls / n, cv_f_pct, rho_s, rho_l)     # (dP_kPa, d50c_um, rf) | None
                 if r_ is None:
                     continue
-                dP, d50, _rf = r_
+                try:
+                    dP, d50, _rf = r_
+                    ok_ = all(isinstance(v, (int, float)) and math.isfinite(v) for v in (dP, d50, _rf)) and dP > 0 and d50 > 0 and 0.0 <= _rf <= 1.0
+                except (TypeError, ValueError):
+                    ok_ = False
+                if not ok_:
+                    raise ErrorDeDiseno(f"calc_fn de {b.get('modelo')} devolvió un resultado inválido {r_!r}; se espera (dP_kPa>0, d50c_um>0, 0<=Rf<=1)")
                 est_forz, nota = None, "método alternativo: " + str(b.get("fuente", "?"))
             else:
                 ev = _dP_n(b, q_alim_Ls / n, escalado_sqrt)
@@ -183,7 +189,7 @@ def proponer_bateria(d50c_app_um, q_alim_Ls, cv_f_pct, rho_s, rho_l, biblioteca,
                      "vortex_rango_cm": (k.LIM["vortex_frac_D"][0] * b["Dc_cm"], k.LIM["vortex_frac_D"][1] * b["Dc_cm"])}
                 if callable(b.get("validez_fn")):
                     c["validez_modelo"] = b["validez_fn"](q_alim_Ls / n, cv_f_pct, rho_s, rho_l)   # banderas del modelo alternativo
-                    c["rf_modelo"] = _rf
+                    c["rf_modelo"] = _rf if callable(calc_fn) else None
                 if q_uf_Ls is not None:
                     c["q_uf_por_ciclon_Ls"] = q_uf_Ls / n
                 if n > N_ANOMALO:
@@ -259,7 +265,7 @@ def disenar_circuito(parcial, d50c1_um, d50c2_um, biblioteca, reserva=0.20, tole
     """
     from .supuestos import Registro
     res = {"ok": True, "errores": [], "avisos": [], "baterias": {}, "registro": Registro(), "completo": False, "convergio": False,
-           "escalado_sqrt": escalado_sqrt}
+           "escalado_sqrt": escalado_sqrt, "tolerancia": tolerancia, "reserva": reserva, "dP_rango": tuple(dP_rango)}
     try:
         for x, nom in ((d50c1_um, "d50c batería 1"), (d50c2_um, "d50c batería 2")):
             if not _num(x) or x <= 0:
@@ -336,9 +342,33 @@ def motivos_preliminar(res):
     return list(dict.fromkeys(m))
 
 
+CAJA_ANTES_DE_USAR = """\
+=== ANTES DE USAR ESTE RESULTADO ===
+1. Es una preselección preliminar. No sirve para comprar ni para firmar un diseño.
+2. El 65 % de sólidos es un dato que usted fija para el relave (over del harnero); el programa no lo «logra»: lo usa como condición y calcula
+   qué debe pasar en las dos baterías para cumplirla.
+3. No se usaron datos de su planta (granulometría, harnero, bombas, densidad del agua de mar). Todo valor «imputado» es un supuesto: revíselo.
+4. Los ciclones «DEMO» son FICTICIOS. Ninguna marca real tiene curva de capacidad cargada: para Krebs/Metso/Weir pida cotización
+   (diámetro, ΔP y caudal POR CICLÓN, idealmente ≥2 puntos).
+5. Varias constantes del modelo vienen de fuentes secundarias y no se contrastaron con el texto original (ver docs/CONSTANTES.md; estados V/P/S/C).
+=================================="""
+TOLERANCIA_DEFECTO = 0.15
+
+
+def _unicos_por_modelo(cands):
+    """Un candidato por modelo (el primero = mejor): el mismo modelo con otro n aparece como alternativa, no como fila repetida."""
+    vistos, out = set(), []
+    for c in cands:
+        clave = (c["marca"], c["modelo"])
+        if clave not in vistos:
+            vistos.add(clave)
+            out.append(c)
+    return out
+
+
 def informe(res):
     """Texto en español. Siempre dice que el 65 % es ENTRADA y muestra los supuestos."""
-    L = []
+    L = [CAJA_ANTES_DE_USAR, ""]
     mot = motivos_preliminar(res) if res.get("registro") else []
     if mot:
         L.append("*** RESULTADO PRELIMINAR - NO usar para decidir compra. Motivos: " + "; ".join(mot) + ". ***")
@@ -350,17 +380,23 @@ def informe(res):
         return "\n".join(L)
     sol = res["solucion"]
     c = sol["corrientes"]
+    if res.get("tolerancia") is not None:
+        tol = res["tolerancia"]
+        L.append(f"Parámetros de diseño: tolerancia de d50c {tol:g} (defecto {TOLERANCIA_DEFECTO:g})" + (
+            f"  *** DISTINTA DEL DEFECTO: acepta candidatos con hasta ±{tol:.0%} de desviación del corte buscado; con datos reales volver a {TOLERANCIA_DEFECTO:g} ***"
+            if abs(tol - TOLERANCIA_DEFECTO) > 1e-12 else "")
+                 + f"; reserva {res['reserva']:g}; ΔP admitido {res['dP_rango'][0]:g}-{res['dP_rango'][1]:g} kPa.")
     L.append(f"Circuito ({'cortes reales' if res['completo'] else 'cortes pedidos; sin candidatos'}; "
              f"{'convergió' if res['convergio'] else 'NO convergió'} en {len(res['historial'])} iteración(es)): over {c['OV']['cw_pct']:.1f} % sólidos (entrada), "
-             f"OF2 {c['OF2']['cw_pct']:.1f} % sólidos y {c['OF2']['s_th']:.1f} t/h; carga circulante UF1 {sol['carga_circulante_UF1_pct']:.0f} %, UF2 {sol['carga_circulante_UF2_pct']:.0f} %.")
+             f"OF2 {c['OF2']['cw_pct']:.1f} % sólidos, {c['OF2']['s_th']:.1f} t/h de SÓLIDOS (pulpa {c['OF2']['s_th'] + c['OF2']['w_th']:.1f} t/h); carga circulante UF1 {sol['carga_circulante_UF1_pct']:.0f} %, UF2 {sol['carga_circulante_UF2_pct']:.0f} %.")
     L.append(f"Cajón de alimentación: {sol['q_cajon_A_Ls']:.1f} L/s; directo al harnero: {sol['q_directo_harnero_Ls']:.1f} L/s "
              "(las dos opciones de destino de UF son equivalentes en masa; difieren en la hidráulica del cajón/bomba y en la carga del harnero, que no se calcula).")
     for nom, b in res["baterias"].items():
         L.append(f"\n{nom}: alimenta {b['alimentacion']['q_Ls']:.1f} L/s, Cv {b['alimentacion']['cv_pct']:.1f} %.")
         for t in b["teorico"]:
             L.append(f"  Teórico a {t['dP_kPa']:g} kPa: d50c base {t['d50c_base_um']:.1f} µm -> Dc {t['Dc_teorico_cm']:.1f} cm")
-        for cd in b["candidatos"][:3]:
-            L.append(f"  Candidato {cd['marca']} {cd['modelo']} Dc {cd['Dc_cm']:g} cm: {cd['n_operando']} operando + reserva = {cd['n_total_reserva']}, "
+        for cd in _unicos_por_modelo(b["candidatos"])[:3]:
+            L.append(f"  Candidato {'FICTICIO (DEMO) ' if cd['fixture'] else ''}{cd['marca']} {cd['modelo']} Dc {cd['Dc_cm']:g} cm: {cd['n_operando']} operando + reserva = {cd['n_total_reserva']}, "
                      f"{cd['dP_kPa']:.0f} kPa, d50c real {cd['d50c_real_um']:.0f} µm ({cd['desviacion']:+.0%}) [datos {cd['estado_datos']}: {cd['fuente']}]"
                      + (f" [{cd['nota']}]" if cd.get("nota") else ""))
         rech = b["rechazadas"]
@@ -390,6 +426,13 @@ def informe(res):
             def cel(b):
                 return f"{b['Dc_cm']:.1f}{'*' if b['teorico'] else ''} ({b['n'] if b['n'] else '-'})"
             L.append(f"  {f['apertura_um']:>10.0f} | {f['cc1_pct']:>8.0f} | {f['cc2_pct']:>8.0f} | {cel(f['bateria1']):>12} | {cel(f['bateria2']):>12} | {f['cw_of2_pct']:>8.1f}")
-        L.append("  (* = diámetro teórico a 50 kPa; no hay candidato de biblioteca)")
+        hay_t = any(f["ok"] and (f["bateria1"]["teorico"] or f["bateria2"]["teorico"]) for f in sens["filas"])
+        sin_conv = [f["apertura_um"] for f in sens["filas"] if f["ok"] and not f.get("convergio", True)]
+        L.append("  (* = diámetro teórico a 50 kPa; no hay candidato de biblioteca)" if hay_t else "  (todas las filas tienen candidato de biblioteca; ninguna marcada con *)")
+        if sin_conv:
+            L.append(f"  AVISO: sin convergencia en las aberturas {', '.join(f'{a:g}' for a in sin_conv)} µm: esas filas son aproximadas")
+        L.append("  Los diámetros dependen de la biblioteca cargada (con ciclones FICTICIOS o cotizaciones): no son una recomendación.")
+    L.append("\nNota: los % de sólidos de UF1/UF2 resultan de Rf (agua al underflow) y m supuestos, NO de la geometría del ápex "
+             "(Krebs no da tabla de ápex): son solo una alerta, no un resultado.")
     L.append("\n" + res["registro"].texto())
     return "\n".join(L)

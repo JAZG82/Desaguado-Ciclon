@@ -4,19 +4,29 @@ Preselección de **hidrociclones para un circuito de desaguado de relaves** (Pla
 El under del harnero alimenta la batería 1; su UF vuelve al harnero y su OF alimenta la batería 2; el UF2 vuelve al harnero y el **OF2 retorna a planta**.
 El relave final es el **over del harnero** (meta: ≥ 65 % sólidos en peso). Sin agua de lavado.
 
+> === ANTES DE USAR ESTE RESULTADO ===
+> 1. Es una preselección preliminar. No sirve para comprar ni para firmar un diseño.
+> 2. El 65 % de sólidos es un dato que usted fija para el relave (over del harnero); el programa no lo «logra»: lo usa como condición y calcula
+>    qué debe pasar en las dos baterías para cumplirla.
+> 3. No se usaron datos de su planta (granulometría, harnero, bombas, densidad del agua de mar). Todo valor «imputado» es un supuesto: revíselo.
+> 4. Los ciclones «DEMO» son FICTICIOS. Ninguna marca real tiene curva de capacidad cargada: para Krebs/Metso/Weir pida cotización
+>    (diámetro, ΔP y caudal POR CICLÓN, idealmente ≥2 puntos).
+> 5. Varias constantes del modelo vienen de fuentes secundarias y no se contrastaron con el texto original (ver docs/CONSTANTES.md; estados V/P/S/C).
+> ==================================
+>
 > ## ⚠ ADVERTENCIA
 > **Es una herramienta de PRESELECCIÓN. NO usa datos de planta.** Todo valor que no se ingresa se imputa como supuesto (listado en cada informe).
 > Los resultados son PRELIMINARES y **no deben usarse para decidir una compra**: hay que contrastarlos con el fabricante.
 > - El **65 %** del over del harnero es una **ENTRADA** (supuesto sobre el harnero), no un resultado calculado.
-> - La **abertura del harnero** domina el resultado (en el caso demostrativo la carga circulante de la batería 1 varía 73–373 % entre 100 y 1000 µm): la tabla de sensibilidad lo muestra.
-> - La biblioteca incluida **no trae curvas Q–ΔP** de fabricante: hay que ingresar curvas o **cotizaciones** (Q por ciclón a una presión).
+> - La **abertura del harnero** domina el resultado (en el caso demostrativo la carga circulante de la batería 1 varía 68–371 % entre 100 y 1000 µm): la tabla de sensibilidad lo muestra.
+> - La biblioteca incluida **no trae curvas Q–ΔP** de fabricante: hay que ingresar curvas o **cotizaciones** (Q por UN ciclón a una presión).
 > - Las ecuaciones provienen de fuentes secundarias leídas por resúmenes web; ninguna se contrastó con el paper/PDF original (ver `docs/CONSTANTES.md`).
 > - Nageswararao sin constantes K calibradas **no entrega valores absolutos**.
 
 ## Qué calcula
 - Circuito resuelto (corrientes, carga circulante, % sólidos del over y del **OF2**; objetivo: el menor % sólidos en el OF2).
 - Para cada batería: diámetro, n° operando y con reserva, presión, d50c real, caudal por ciclón.
-- Comparación **Krebs** (método principal) vs **Nageswararao** (alternativo) con sus banderas de validez; **Lynch-Rao** aporta la curva del harnero (lo verificado).
+- Comparación **Krebs** (método principal) vs **Nageswararao** (alternativo, de Bond) con sus banderas de validez. La curva de Lynch del harnero es la implementación de Robin (`externos/lynchrao/lynch_rao.py`), llamada desde `circuito.py`; el resto de `externos/lynchrao` (harnero, balance) se usa como verificación cruzada y balance global, no para dimensionar.
 - Iteración hasta que los cortes reales sean consistentes con los caudales y Cv de diseño (aviso si no converge).
 - Tabla de sensibilidad a la abertura del harnero; registro de supuestos; balance global de cierre.
 
@@ -31,7 +41,7 @@ pytest -q && ruff check .
 from desaguado import calcular_desaguado, informe_completo
 res = calcular_desaguado({"caso": {"solidos_th": 40, "harnero": {"apertura_um": 300}},
                           "objetivos": {"d50c1_um": 150, "d50c2_um": 60},
-                          # un solo punto cotizado solo vale a su caudal nominal ±5 % (o con diseno.escalado_sqrt [Suposición])
+                          # Q es el caudal POR UN SOLO CICLÓN (no de la batería); un solo punto cotizado solo vale a su caudal nominal ±5 % (o con diseno.escalado_sqrt [Suposición])
                           "biblioteca": {"cotizaciones": [{"marca": "X", "modelo": "Y", "Dc_mm": 250, "dP_kPa": 50, "Q_Ls": 9.6}]}})
 print(informe_completo(res))
 ```
@@ -44,4 +54,4 @@ Formato de entrada: ver docstring de `desaguado/calculo.py` y `casos/ejemplo_dem
 `casos/` ejemplos · `tests/` · `docs/` (contrato de unidades, supuestos, constantes con estado de verificación, solicitud de datos, documentos a conseguir, especificaciones, historial de revisiones).
 
 ## Estado de verificación
-Cada constante lleva estado V/P/S/C y fuente (`docs/CONSTANTES.md`, `desaguado/trazabilidad.py`). Sin GUI: la librería de interfaz aún no está decidida.
+Las constantes de las ecuaciones, los defectos imputados y los umbrales de aviso llevan estado V/P/S/C y fuente (`docs/CONSTANTES.md`, generado por `desaguado/trazabilidad.py`; los rangos de plausibilidad de entradas son [S] y están en el código). Ninguna V se contrastó con un PDF original. Sin GUI: la librería de interfaz aún no está decidida.

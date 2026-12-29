@@ -14,8 +14,8 @@ VERSION = "0.1.0-fase1"
 CONSTANTES = {
     "d50c_base_a": (2.84, "V", "Arterburn, Eq. 3 (911metallurgist.com) y SysCAD Cyclone eq. 2"),
     "d50c_base_exp": (0.66, "V", "ídem"),
-    "c1_cv_max": (53.0, "V", "Arterburn Eq. 4 reconstruida (reproduce C1=4,09 del ejemplo) y SysCAD eq. 3"),
-    "c1_exp": (-1.43, "V", "ídem"),
+    "c1_cv_max": (53.0, "P", "Arterburn Eq. 4 reconstruida (reproduce C1=4,09 del ejemplo) y SysCAD eq. 3. P y no V: una sola familia de fuentes, sin tercera independiente"),
+    "c1_exp": (-1.43, "P", "ídem (transcripción coherente con el ejemplo trabajado, pero fuente única; Arterburn la describe como medida relativa de viscosidad)"),
     "c2_a": (3.27, "V", "Arterburn Eq. 5 y SysCAD eq. 4"),
     "c2_exp": (-0.28, "V", "ídem"),
     "c3_num": (1.65, "V", "Arterburn Eq. 6 reconstruida (reproduce C3=0,93) y SysCAD eq. 5"),
@@ -208,8 +208,9 @@ CONO_DESCARGA_DEG = {
     "Arterburn (leído por Alfred)": (20, 30),
     "Weir/AusIMM, citado por Robin; NO verificado por Alfred": (30, 40),
 }
-# Referencia de contexto no especificado (notas AMIT 145, UAF): hasta ~50 % sólidos en peso sin cuerda. [P]
-CW_UF_REFERENCIA_SIN_CUERDA = 50.0
+# Referencia de contexto no especificado (notas AMIT 145, UAF): hasta ~50 % de sólidos SIN base declarada (peso o volumen) sin cuerda. [P]
+CW_UF_REFERENCIA_SIN_CUERDA = 50.0   # base NO declarada en la fuente: no afirmar que es % en peso
+CV_UF_ALERTA_VOL = 45.0              # [Suposición] se alerta desde 45 % vol (la regla de vendor, 50-52 % vol, no está verificada)
 
 
 def verificar_operacion(Dc_cm, cv_u_pct=None, apex_cm=None, vortex_cm=None, modo="desaguado", cw_u_pct=None):
@@ -227,9 +228,13 @@ def verificar_operacion(Dc_cm, cv_u_pct=None, apex_cm=None, vortex_cm=None, modo
             av.append(f"Cv del underflow {cv_u_pct:.1f} % fuera de {lo:g}-{hi:g} % vol. (Arterburn, {modo})")
     else:
         av.append("Modo desaguado: sin rango verificado de % sólidos del underflow (los de Arterburn son de molienda). " + CRITERIO_CUERDA)
-        if cw_u_pct is not None and cw_u_pct > CW_UF_REFERENCIA_SIN_CUERDA:
-            av.append(f"Underflow {cw_u_pct:.1f} % sólidos peso > ~{CW_UF_REFERENCIA_SIN_CUERDA:g} % (referencia UAF, contexto no especificado, [P]): "
-                      "riesgo de cuerda; confirmar capacidad del ápex con el fabricante")
+        if cw_u_pct is not None:
+            vol_txt = f" (≈ {cv_u_pct:.1f} % en volumen)" if cv_u_pct is not None else " (% en volumen no disponible)"
+            cerca = cv_u_pct >= CV_UF_ALERTA_VOL if cv_u_pct is not None else cw_u_pct > CW_UF_REFERENCIA_SIN_CUERDA
+            if cerca:
+                av.append(f"Underflow {cw_u_pct:.1f} % sólidos en peso{vol_txt}: posible riesgo de cuerda. UMBRAL NO VERIFICADO: una nota UAF de contexto "
+                          f"no especificado da «hasta ~{CW_UF_REFERENCIA_SIN_CUERDA:g} %» sin declarar la base [P]; la regla de Weir/Linatex es 50-52 % en VOLUMEN "
+                          "[P, citada por Robin, no verificada por Alfred]. Confirmar capacidad del ápex con el fabricante")
     if apex_cm is not None:
         lo, hi = LIM["apex_frac_D"]
         if not lo * Dc_cm <= apex_cm <= hi * Dc_cm:

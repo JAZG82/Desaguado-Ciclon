@@ -9,10 +9,13 @@ entradas (todas las claves son opcionales; lo no ingresado se IMPUTA y queda reg
   nageswararao: K{K_D0,K_Q0,K_W0[,K_V1]}, calibracion{...}, alfa, beta, geometrias{modelo:{Di_cm,Do_cm,Du_cm,Lc_cm,theta_deg}}
   sensibilidad: True/False, aperturas_um[]
 """
+import math
+import os
+
 from . import dimensionamiento as dm
 from .biblioteca import cargar_biblioteca
 from .circuito import ErrorDeDiseno
-from .comparacion import comparar_bateria
+from .comparacion import comparar_bateria, validar_cfg_nr
 from .externos.lynchrao.balance import balance_global
 from .externos.lynchrao.unidades import Fraccion
 
@@ -33,13 +36,80 @@ def _resumen_bateria(nombre, p, comp):
                       "n_con_reserva": c["n_total_reserva"], "presion_kPa": c["dP_kPa"], "d50c_real_um": c["d50c_real_um"],
                       "q_por_ciclon_Ls": c["q_por_ciclon_Ls"], "estado_datos": c["estado_datos"], "fixture": c["fixture"], "fuente": c["fuente"],
                       "apex_rango_cm": c["apex_rango_cm"], "vortex_rango_cm": c["vortex_rango_cm"], "aviso": c.get("aviso")}
-    r["alternativas"] = [{k: x[k] for k in ("marca", "modelo", "Dc_cm", "n_operando", "n_total_reserva", "dP_kPa", "d50c_real_um")} for x in p["candidatos"][1:5]]
+    r["alternativas"] = [{k: x[k] for k in ("marca", "modelo", "Dc_cm", "n_operando", "n_total_reserva", "dP_kPa", "d50c_real_um")} for x in p["candidatos"][1:5]]  # mismo modelo con otro n es válido
     return r
 
 
+def _num(x, nombre, lo=None, hi=None, ayuda=""):
+    if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x):
+        return f"{nombre}: debe ser un número finito (recibido {x!r})"
+    if (lo is not None and x < lo) or (hi is not None and x > hi):
+        return f"{nombre}={x:g} fuera del rango plausible [{lo if lo is not None else '-'}, {hi if hi is not None else '-'}]. {ayuda}".strip()
+    return None
+
+
+def validar_entradas(e):
+    """Estructura y plausibilidad de las entradas (unidades de usuario). Devuelve lista de errores (vacía = ok). No lanza."""
+    err = []
+    if not isinstance(e, dict):
+        return ["las entradas deben ser un dict/JSON de objeto"]
+    for k_ in ("caso", "objetivos", "diseno", "biblioteca"):
+        if e.get(k_) is not None and not isinstance(e[k_], dict):
+            err.append(f"{k_} debe ser un objeto (dict), no {type(e[k_]).__name__}")
+    if err:
+        return err
+    c = {k_: e[k_] for k_ in CLAVES_CASO if k_ in e}
+    c.update(e.get("caso") or {})
+    plaus = (("cw_alim_pct", 1.0, 85.0, "¿ingresó una fracción 0-1 en vez de %?"), ("solidos_th", 0.0, 2000.0, "¿kg/h en vez de t/h?"),
+             ("cw_over_pct", 30.0, 94.99, "el over de un harnero desaguador no llega a ≥95 % sólidos"), ("rho_s", 1.0, 12.0, "t/m³"), ("rho_l", 0.5, 1.6, "t/m³"))
+    for nombre, lo, hi, ayuda in plaus:
+        if c.get(nombre) is not None:
+            m = _num(c[nombre], nombre, lo, hi, ayuda)
+            if m:
+                err.append(m)
+    h = c.get("harnero")
+    if h is not None and not isinstance(h, dict):
+        err.append("harnero debe ser un objeto")
+    elif h and h.get("apertura_um") is not None:
+        m = _num(h["apertura_um"], "harnero.apertura_um", 5.0, 20000.0, "¿mm en vez de µm? (0,5 mm = 500 µm)")
+        if m:
+            err.append(m)
+    for k_ in ("d50c1_um", "d50c2_um"):
+        if k_ in (e.get("objetivos") or {}) and e["objetivos"][k_] is not None:
+            m = _num(e["objetivos"][k_], "objetivos." + k_, 5.0, 2000.0, "no se sustituye por el defecto: ingrese un corte en µm o elimine la clave para imputarlo")
+            if m:
+                err.append(m)
+    d = e.get("diseno") or {}
+    if "dP_rango" in d:
+        r = d["dP_rango"]
+        if not (isinstance(r, (list, tuple)) and len(r) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in r) and 0 < r[0] < r[1]):
+            err.append("diseno.dP_rango debe ser [mínimo, máximo] en kPa, 0 < mín < máx")
+    b = e.get("biblioteca") or {}
+    if b.get("ruta") is not None and not isinstance(b["ruta"], (str, os.PathLike)):
+        err.append("biblioteca.ruta debe ser texto")
+    for k_ in ("extras", "cotizaciones"):
+        v = b.get(k_)
+        if v is not None and not (isinstance(v, list) and all(isinstance(x, dict) for x in v)):
+            err.append(f"biblioteca.{k_} debe ser una lista de objetos")
+    if e.get("nageswararao") is not None:
+        err += validar_cfg_nr(e["nageswararao"])
+    return err
+
+
 def calcular_desaguado(entradas=None):
-    """Nunca lanza por errores de entrada/diseño: devuelve {'ok': False, 'errores': [...]}."""
-    e = dict(entradas or {})
+    """Nunca lanza: errores de entrada/diseño -> {'ok': False, 'errores': [...]}. Último recurso: cualquier excepción inesperada también se devuelve
+    como error (con su tipo) para no mostrar un traceback al usuario; eso es un defecto del programa y debe reportarse."""
+    e = {} if entradas is None else entradas
+    errs = validar_entradas(e)
+    if errs:
+        return {"ok": False, "errores": errs, "avisos": []}
+    try:
+        return _calcular(dict(e))
+    except Exception as ex:  # noqa: BLE001 - frontera pública: no exponer trazas crudas
+        return {"ok": False, "errores": [f"ERROR INTERNO NO PREVISTO ({type(ex).__name__}): {ex}. Reportar con el caso de entrada."], "avisos": []}
+
+
+def _calcular(e):
     parcial = {k: e[k] for k in CLAVES_CASO if k in e}
     if isinstance(e.get("caso"), dict):
         parcial.update(e["caso"])
@@ -49,16 +119,18 @@ def calcular_desaguado(entradas=None):
     for k, (v, nota) in OBJ_DEFECTO.items():
         if obj.get(k) is None:
             imput["objetivos." + k] = (v, nota)
-    d1, d2 = obj.get("d50c1_um") or OBJ_DEFECTO["d50c1_um"][0], obj.get("d50c2_um") or OBJ_DEFECTO["d50c2_um"][0]
+    d1 = OBJ_DEFECTO["d50c1_um"][0] if obj.get("d50c1_um") is None else obj["d50c1_um"]      # 0 NO se sustituye: la validación previa lo rechaza
+    d2 = OBJ_DEFECTO["d50c2_um"][0] if obj.get("d50c2_um") is None else obj["d50c2_um"]
     try:
         lib, info_lib = cargar_biblioteca(b.get("ruta"), b.get("extras"), b.get("cotizaciones"))
         kw = {"reserva": dis.get("reserva", 0.20), "tolerancia": dis.get("tolerancia", 0.15),
               "dP_rango": tuple(dis.get("dP_rango", (dm.DP_MIN, dm.DP_MAX))), "escalado_sqrt": bool(dis.get("escalado_sqrt", False))}
         res = dm.disenar_circuito(parcial, d1, d2, lib, max_iter=dis.get("max_iter", 20), con_sensibilidad=e.get("sensibilidad", True),
                                   aperturas=tuple(e.get("aperturas_um") or dm.APERTURAS_SENS), **kw)
-    except (ErrorDeDiseno, KeyError, TypeError, ValueError) as ex:
+    except (ErrorDeDiseno, KeyError, TypeError, ValueError, AttributeError, IndexError) as ex:
         return {"ok": False, "errores": [f"{type(ex).__name__}: {ex}"], "avisos": []}
     res["biblioteca_info"] = info_lib
+    res["avisos"].extend(info_lib.get("avisos", []))
     res["parametros_diseno"] = kw
     if not res["ok"]:
         return res

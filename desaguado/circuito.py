@@ -11,6 +11,7 @@ en dimensionamiento.disenar_circuito.
 """
 import math
 
+from .externos.lynchrao.lynch_rao import particion_reducida
 from .supuestos import Registro
 
 
@@ -31,12 +32,13 @@ def particion_rr(d_um, d50c_um, m, bypass):
 
 
 def particion_lynch(x, alfa):
-    """Curva de partición reducida de Lynch y'(x), x = d/d50 (coincide con la de Robin; para el harnero). Pasa por 0,5 en x = 1."""
+    """Curva de partición reducida de Lynch y'(x), x = d/d50. Delega en la implementación de Robin (externos/lynchrao/lynch_rao.py):
+    una sola curva en el cálculo. Pasa por 0,5 en x = 1. (La curva Whiten-Beta de Bond es otra familia y no se mezcla.)"""
     if alfa <= 0 or x < 0:
         raise ErrorDeDiseno("alfa > 0 y x >= 0")
     if alfa * x > 700 or alfa > 700:
         return 1.0
-    return (math.exp(alfa * x) - 1.0) / (math.exp(alfa * x) + math.exp(alfa) - 2.0)
+    return float(particion_reducida(x, 1.0, alfa))
 
 
 # ---------- valores por defecto (TODOS son supuestos, no datos) ----------
