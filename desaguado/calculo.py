@@ -2,7 +2,7 @@
 
 entradas (todas las claves son opcionales; lo no ingresado se IMPUTA y queda registrado como supuesto):
   caso:        solidos_th, cw_alim_pct, rho_s, rho_l, granulometria{tamanos_um,pct}, harnero{apertura_um|d50_um|e, alfa, e_fino, e_grueso},
-               cw_over_pct (ENTRADA, defecto 65), bateria1/2{rf,m,bypass}, destino_uf1/2 ('harnero'|'cajon_alimentacion')
+               cw_over_pct (ENTRADA, defecto 65), bateria1/2{rf,m,bypass}, destino_uf1/2 ('harnero'|'cajon': se suma al cajón de alimentación)
   objetivos:   d50c1_um, d50c2_um (cortes de aplicación buscados; defecto imputado 150 y 60 µm)
   diseno:      reserva (0,20), tolerancia (0,15), dP_rango [40,70], escalado_sqrt (False), max_iter (20)
   biblioteca:  ruta, extras[], cotizaciones[]  (ver biblioteca.py)

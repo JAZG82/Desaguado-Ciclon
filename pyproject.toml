@@ -1,18 +1,22 @@
 [project]
 name = "desaguado-ciclon"
 version = "0.1.0"
-description = "Preselección PRELIMINAR de hidrociclones para circuito de desaguado (harnero + 2 baterías). Sin GUI."
+description = "Preselección PRELIMINAR de hidrociclones para circuito de desaguado (harnero + 2 baterías). Núcleo sin GUI; interfaz PySide6 opcional en `desaguado.gui`."
 requires-python = ">=3.10"
 dependencies = ["numpy"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
+gui = ["PySide6"]
 
 [project.scripts]
 desaguado = "desaguado.cli:main"
 
+[project.gui-scripts]
+desaguado-gui = "desaguado.gui.ventana:main"
+
 [tool.setuptools]
-packages = ["desaguado", "desaguado.externos", "desaguado.externos.nageswararao", "desaguado.externos.lynchrao"]
+packages = ["desaguado", "desaguado.externos", "desaguado.externos.nageswararao", "desaguado.externos.lynchrao", "desaguado.gui"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

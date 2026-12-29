@@ -48,10 +48,21 @@ print(informe_completo(res))
 Formato de entrada: ver docstring de `desaguado/calculo.py` y `casos/ejemplo_demostrativo.json`
 (**ese caso es DEMOSTRATIVO: valores imputados y ciclones ficticios «DEMO», no son datos reales**).
 
+## Interfaz gráfica (PySide6, opcional)
+```bash
+pip install -e .[gui]
+python -m desaguado.gui          # o: desaguado-gui
+```
+Pestañas **Entradas** (todos los valores imputables; parten «imputado» y pasan a «dato» al editarlos; abertura del harnero en mm; destino de UF1/UF2; % sólidos del over como ENTRADA),
+**Resultados** (caja «ANTES DE USAR ESTE RESULTADO» siempre visible, banner PRELIMINAR, balance, baterías, avisos, faltantes, sensibilidad; ciclones FICTICIOS en rojo) y
+**Biblioteca** (ver/editar ciclones y cotizaciones: Dc en mm, ΔP en psi, Q en m³/h **por UN ciclón**). Menú Archivo: guardar/abrir caso (JSON, mismo formato que la CLI),
+exportar informe a TXT o PDF. El cálculo corre en un hilo aparte. El núcleo sigue siendo importable sin PySide6.
+Pruebas: `QT_QPA_PLATFORM=offscreen pytest -q`.
+
 ## Estructura
 `desaguado/` núcleo sin GUI · `desaguado/externos/` fórmulas de Bond (Nageswararao) y de Robin (Lynch-Rao, harnero, unidades) sin cambios de fórmula ·
 `biblioteca/` biblioteca editable (JSON, esquema v2; `null` = dato no público) · `parametros/harnero.json` rangos de los parámetros del harnero ·
 `casos/` ejemplos · `tests/` · `docs/` (contrato de unidades, supuestos, constantes con estado de verificación, solicitud de datos, documentos a conseguir, especificaciones, historial de revisiones).
 
 ## Estado de verificación
-Las constantes de las ecuaciones, los defectos imputados y los umbrales de aviso llevan estado V/P/S/C y fuente (`docs/CONSTANTES.md`, generado por `desaguado/trazabilidad.py`; los rangos de plausibilidad de entradas son [S] y están en el código). Ninguna V se contrastó con un PDF original. Sin GUI: la librería de interfaz aún no está decidida.
+Las constantes de las ecuaciones, los defectos imputados y los umbrales de aviso llevan estado V/P/S/C y fuente (`docs/CONSTANTES.md`, generado por `desaguado/trazabilidad.py`; los rangos de plausibilidad de entradas son [S] y están en el código). Ninguna V se contrastó con un PDF original. 
