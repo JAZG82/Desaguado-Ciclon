@@ -1,0 +1,86 @@
+{
+ "version_esquema": 2,
+ "fecha": "29-12-26",
+ "nota": "Gamas por marca y referencias de gráfico. NO son fichas de ciclón; no alimentan el dimensionamiento.",
+ "gamas_marca": [
+  {
+   "marca": "Krebs (FLSmidth)",
+   "serie": "gMAX",
+   "datos": "materiales de revestimiento (BPC, neopreno, nitrilo, clorobutilo, alúmina, 3 cerámicas SiC; sin revestir: inox, dúplex, poliuretano, otros)",
+   "fuente_url": [
+    "https://www.flsmidth.com/-/media/brochures/brochures-products/centrifugation-and-classification/2023/krebs-gmax-cyclones.pdf",
+    "https://prod.flsmidth.com/globalassets/frontify/2024/9/krebs_gmax_hydrocyclone_brochure_en.pdf"
+   ],
+   "fuente_ubicacion": "Brochures gMAX 2023 y 2024, p. 7",
+   "estado": "P",
+   "requiere_cotizacion": "tamaños, capacidades, presión, vortex, ápex, clusters",
+   "nota": "La página fls.com del producto no entrega datos técnicos."
+  },
+  {
+   "marca": "Multotec",
+   "serie": "gama general",
+   "datos": "diámetros de 25 a 1 400 mm; hasta 100 mm mayormente poliuretano; mayores: poliuretano, acero con caucho o con cerámica; varios ángulos de cono",
+   "fuente_url": [
+    "https://im-mining.com/?p=23695"
+   ],
+   "fuente_ubicacion": "IM Mining, 27-05-14 (reverificado 29-12-26: cita textual 'cyclone diameters from 25 mm to 1 400 mm')",
+   "estado": "P",
+   "requiere_cotizacion": "modelos, capacidades, presión",
+   "nota": "Artículo de 2014; posible desactualización."
+  },
+  {
+   "marca": "McLanahan",
+   "serie": "gama general",
+   "datos": "100–900 mm (4–36 pulg); revestimiento caucho estándar, poliuretano o cerámica",
+   "fuente_url": [
+    "https://mclanahan.com/products/hydrocyclones"
+   ],
+   "fuente_ubicacion": "Página de producto",
+   "estado": "P",
+   "requiere_cotizacion": "tablas/manuales"
+  },
+  {
+   "marca": "Weir",
+   "serie": "Cavex DE (desliming/two-stage)",
+   "datos": "descrito como solución de clasificación en dos etapas para relaves y flotación gruesa; la página no da cifras",
+   "fuente_url": [
+    "https://global.weir/product-catalogue/hydrocyclones/cavex-de-hydrocyclone"
+   ],
+   "fuente_ubicacion": "Metadatos de la página",
+   "estado": "P",
+   "requiere_cotizacion": "todo",
+   "nota": "Relevante por tipo de aplicación (desaguado de relaves); sin datos."
+  }
+ ],
+ "referencias_grafico": [
+  {
+   "marca": "Krebs (FLSmidth)",
+   "descripcion": "gMAX 250 mm: único tamaño nombrado, aparece en un gráfico comparativo de partición (corrected recovery to underflow); sin valores de corte",
+   "fuente_url": [
+    "https://www.flsmidth.com/-/media/brochures/brochures-products/centrifugation-and-classification/2023/krebs-gmax-cyclones.pdf"
+   ],
+   "fuente_ubicacion": "Brochure gMAX 2023, p. 5",
+   "estado": "P"
+  },
+  {
+   "marca": "Weir",
+   "descripcion": "Cavex CVX: gráfico caudal (m³/h y L/s) vs presión (kPa y psi) por modelo; valores no legibles por el extractor",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure WMD0192, p. 9",
+   "estado": "P",
+   "accion": "bajar el PDF original y leer el gráfico"
+  },
+  {
+   "marca": "Weir",
+   "descripcion": "Cavex CVXT: gráfico caudal vs altura de operación (imagen)",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet WMD0183",
+   "estado": "P",
+   "accion": "bajar el PDF original"
+  }
+ ]
+}

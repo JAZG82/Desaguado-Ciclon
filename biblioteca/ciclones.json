@@ -1,0 +1,838 @@
+{
+ "version_esquema": 2,
+ "fecha": "29-12-26",
+ "esquema": "Compatible con dimensionamiento.proponer_bateria (Alfred): Dc_cm, capacidad=[{dP_kPa,Q_Ls}] (≥2 puntos estrictamente crecientes) o null, factor_geom, fuente (texto), estado ('V'|'P'|'S'). Campos extra: punto_nominal (UN punto, no curva), geometria, advertencia_procedencia.",
+ "unidades": "Dc en cm; presión en kPa; caudal en L/s (Q_m3h_fuente conserva el original); longitudes de geometría con sufijo en el nombre.",
+ "advertencia": "EDITABLE. null = no público o no legible; no se inventa. Ninguna entrada es 'V': se leyó por extractor web (resúmenes). Se buscaron activamente tablas con ≥2 puntos dP–Q (Metso, Weir Cavex/CVXT, Multotec, McLanahan, Sweco): NO existen en texto público; capacidad=null en todos.",
+ "ciclones": [
+  {
+   "tipo": "ciclon",
+   "marca": "Metso",
+   "modelo": "MHC-100",
+   "Dc_cm": 10.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 = geometría estándar Arterburn; la geometría real de este modelo no se ha comparado con ella",
+   "geometria": {
+    "inlet_in": 2,
+    "overflow_in": 2,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": 876,
+    "peso_kg": 8,
+    "cono_deg": null
+   },
+   "punto_nominal": {
+    "dP_kPa": 200,
+    "Q_Ls": 6.8611,
+    "Q_m3h_fuente": 24.7,
+    "semantica": "[Probable, inferida] caudal MÁXIMO de pulpa de alimentación a la presión NOMINAL de operación. Los encabezados de columna se perdieron en la extracción. UN solo punto: NO es una curva ni se interpola."
+   },
+   "rango_presion_kPa": null,
+   "material": "Todo poliuretano",
+   "fuente": "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf ; https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf ; https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf",
+   "fuente_url": [
+    "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf",
+    "https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf",
+    "https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf"
+   ],
+   "fuente_ubicacion": "Geometría: brochure MHC, tabla técnica p. 6. Presión y caudal: Handbook ed. 12 sec. 4.18 p. 94.",
+   "advertencia_procedencia": "PROCEDENCIA MIXTA: geometría/peso = Brochure MHC (3827-10-24 y 3827-07-25, tabla p. 6); presión nominal y caudal = Handbook 'Basics in Mineral Processing' Edición 12, sec. 4.18, p. 94. Son ediciones/documentos distintos y sus pesos difieren (handbook MHC-100: 7 kg vs brochure 8 kg; MHC-800: 1125 kg vs 1225 kg). Cuál rige es [NV].",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: se necesitan ≥2 puntos dP–Q publicados; no se encontraron. Vortex y ápex: 'rango de insertos' sin medidas → null (requiere cotización/manual)."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Metso",
+   "modelo": "MHC-150",
+   "Dc_cm": 15.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 = geometría estándar Arterburn; la geometría real de este modelo no se ha comparado con ella",
+   "geometria": {
+    "inlet_in": 3,
+    "overflow_in": 3,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": 1064,
+    "peso_kg": 18.5,
+    "cono_deg": null
+   },
+   "punto_nominal": {
+    "dP_kPa": 150,
+    "Q_Ls": 13.1944,
+    "Q_m3h_fuente": 47.5,
+    "semantica": "[Probable, inferida] caudal MÁXIMO de pulpa de alimentación a la presión NOMINAL de operación. Los encabezados de columna se perdieron en la extracción. UN solo punto: NO es una curva ni se interpola."
+   },
+   "rango_presion_kPa": null,
+   "material": "Todo poliuretano",
+   "fuente": "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf ; https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf ; https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf",
+   "fuente_url": [
+    "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf",
+    "https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf",
+    "https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf"
+   ],
+   "fuente_ubicacion": "Geometría: brochure MHC, tabla técnica p. 6. Presión y caudal: Handbook ed. 12 sec. 4.18 p. 94.",
+   "advertencia_procedencia": "PROCEDENCIA MIXTA: geometría/peso = Brochure MHC (3827-10-24 y 3827-07-25, tabla p. 6); presión nominal y caudal = Handbook 'Basics in Mineral Processing' Edición 12, sec. 4.18, p. 94. Son ediciones/documentos distintos y sus pesos difieren (handbook MHC-100: 7 kg vs brochure 8 kg; MHC-800: 1125 kg vs 1225 kg). Cuál rige es [NV].",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: se necesitan ≥2 puntos dP–Q publicados; no se encontraron. Vortex y ápex: 'rango de insertos' sin medidas → null (requiere cotización/manual)."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Metso",
+   "modelo": "MHC-250",
+   "Dc_cm": 25.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 = geometría estándar Arterburn; la geometría real de este modelo no se ha comparado con ella",
+   "geometria": {
+    "inlet_in": 4,
+    "overflow_in": 5,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": 1491,
+    "peso_kg": 125,
+    "cono_deg": null
+   },
+   "punto_nominal": {
+    "dP_kPa": 120,
+    "Q_Ls": 31.9167,
+    "Q_m3h_fuente": 114.9,
+    "semantica": "[Probable, inferida] caudal MÁXIMO de pulpa de alimentación a la presión NOMINAL de operación. Los encabezados de columna se perdieron en la extracción. UN solo punto: NO es una curva ni se interpola."
+   },
+   "rango_presion_kPa": null,
+   "material": "Carcasa de acero con poliuretano",
+   "fuente": "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf ; https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf ; https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf",
+   "fuente_url": [
+    "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf",
+    "https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf",
+    "https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf"
+   ],
+   "fuente_ubicacion": "Geometría: brochure MHC, tabla técnica p. 6. Presión y caudal: Handbook ed. 12 sec. 4.18 p. 94.",
+   "advertencia_procedencia": "PROCEDENCIA MIXTA: geometría/peso = Brochure MHC (3827-10-24 y 3827-07-25, tabla p. 6); presión nominal y caudal = Handbook 'Basics in Mineral Processing' Edición 12, sec. 4.18, p. 94. Son ediciones/documentos distintos y sus pesos difieren (handbook MHC-100: 7 kg vs brochure 8 kg; MHC-800: 1125 kg vs 1225 kg). Cuál rige es [NV].",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: se necesitan ≥2 puntos dP–Q publicados; no se encontraron. Vortex y ápex: 'rango de insertos' sin medidas → null (requiere cotización/manual)."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Metso",
+   "modelo": "MHC-375",
+   "Dc_cm": 37.5,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 = geometría estándar Arterburn; la geometría real de este modelo no se ha comparado con ella",
+   "geometria": {
+    "inlet_in": 6,
+    "overflow_in": 8,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": 1708,
+    "peso_kg": 210,
+    "cono_deg": null
+   },
+   "punto_nominal": {
+    "dP_kPa": 100,
+    "Q_Ls": 66.6111,
+    "Q_m3h_fuente": 239.8,
+    "semantica": "[Probable, inferida] caudal MÁXIMO de pulpa de alimentación a la presión NOMINAL de operación. Los encabezados de columna se perdieron en la extracción. UN solo punto: NO es una curva ni se interpola."
+   },
+   "rango_presion_kPa": null,
+   "material": "Carcasa de acero con poliuretano",
+   "fuente": "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf ; https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf ; https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf",
+   "fuente_url": [
+    "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf",
+    "https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf",
+    "https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf"
+   ],
+   "fuente_ubicacion": "Geometría: brochure MHC, tabla técnica p. 6. Presión y caudal: Handbook ed. 12 sec. 4.18 p. 94.",
+   "advertencia_procedencia": "PROCEDENCIA MIXTA: geometría/peso = Brochure MHC (3827-10-24 y 3827-07-25, tabla p. 6); presión nominal y caudal = Handbook 'Basics in Mineral Processing' Edición 12, sec. 4.18, p. 94. Son ediciones/documentos distintos y sus pesos difieren (handbook MHC-100: 7 kg vs brochure 8 kg; MHC-800: 1125 kg vs 1225 kg). Cuál rige es [NV].",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: se necesitan ≥2 puntos dP–Q publicados; no se encontraron. Vortex y ápex: 'rango de insertos' sin medidas → null (requiere cotización/manual)."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Metso",
+   "modelo": "MHC-500",
+   "Dc_cm": 50.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 = geometría estándar Arterburn; la geometría real de este modelo no se ha comparado con ella",
+   "geometria": {
+    "inlet_in": 8,
+    "overflow_in": 10,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": 2001,
+    "peso_kg": 375,
+    "cono_deg": null
+   },
+   "punto_nominal": {
+    "dP_kPa": 90,
+    "Q_Ls": 110.5833,
+    "Q_m3h_fuente": 398.1,
+    "semantica": "[Probable, inferida] caudal MÁXIMO de pulpa de alimentación a la presión NOMINAL de operación. Los encabezados de columna se perdieron en la extracción. UN solo punto: NO es una curva ni se interpola."
+   },
+   "rango_presion_kPa": null,
+   "material": "Carcasa de acero con poliuretano",
+   "fuente": "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf ; https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf ; https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf",
+   "fuente_url": [
+    "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf",
+    "https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf",
+    "https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf"
+   ],
+   "fuente_ubicacion": "Geometría: brochure MHC, tabla técnica p. 6. Presión y caudal: Handbook ed. 12 sec. 4.18 p. 94.",
+   "advertencia_procedencia": "PROCEDENCIA MIXTA: geometría/peso = Brochure MHC (3827-10-24 y 3827-07-25, tabla p. 6); presión nominal y caudal = Handbook 'Basics in Mineral Processing' Edición 12, sec. 4.18, p. 94. Son ediciones/documentos distintos y sus pesos difieren (handbook MHC-100: 7 kg vs brochure 8 kg; MHC-800: 1125 kg vs 1225 kg). Cuál rige es [NV].",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: se necesitan ≥2 puntos dP–Q publicados; no se encontraron. Vortex y ápex: 'rango de insertos' sin medidas → null (requiere cotización/manual)."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Metso",
+   "modelo": "MHC-650",
+   "Dc_cm": 65.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 = geometría estándar Arterburn; la geometría real de este modelo no se ha comparado con ella",
+   "geometria": {
+    "inlet_in": 10,
+    "overflow_in": 14,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": 2441.3,
+    "peso_kg": 800,
+    "cono_deg": null
+   },
+   "punto_nominal": {
+    "dP_kPa": 80,
+    "Q_Ls": 210.8333,
+    "Q_m3h_fuente": 759.0,
+    "semantica": "[Probable, inferida] caudal MÁXIMO de pulpa de alimentación a la presión NOMINAL de operación. Los encabezados de columna se perdieron en la extracción. UN solo punto: NO es una curva ni se interpola."
+   },
+   "rango_presion_kPa": null,
+   "material": "Carcasa de acero con poliuretano",
+   "fuente": "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf ; https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf ; https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf",
+   "fuente_url": [
+    "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf",
+    "https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf",
+    "https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf"
+   ],
+   "fuente_ubicacion": "Geometría: brochure MHC, tabla técnica p. 6. Presión y caudal: Handbook ed. 12 sec. 4.18 p. 94.",
+   "advertencia_procedencia": "PROCEDENCIA MIXTA: geometría/peso = Brochure MHC (3827-10-24 y 3827-07-25, tabla p. 6); presión nominal y caudal = Handbook 'Basics in Mineral Processing' Edición 12, sec. 4.18, p. 94. Son ediciones/documentos distintos y sus pesos difieren (handbook MHC-100: 7 kg vs brochure 8 kg; MHC-800: 1125 kg vs 1225 kg). Cuál rige es [NV].",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: se necesitan ≥2 puntos dP–Q publicados; no se encontraron. Vortex y ápex: 'rango de insertos' sin medidas → null (requiere cotización/manual)."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Metso",
+   "modelo": "MHC-800",
+   "Dc_cm": 80.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 = geometría estándar Arterburn; la geometría real de este modelo no se ha comparado con ella",
+   "geometria": {
+    "inlet_in": 12,
+    "overflow_in": 18,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": 2943.3,
+    "peso_kg": 1225,
+    "cono_deg": null
+   },
+   "punto_nominal": {
+    "dP_kPa": 75,
+    "Q_Ls": 325.2778,
+    "Q_m3h_fuente": 1171.0,
+    "semantica": "[Probable, inferida] caudal MÁXIMO de pulpa de alimentación a la presión NOMINAL de operación. Los encabezados de columna se perdieron en la extracción. UN solo punto: NO es una curva ni se interpola."
+   },
+   "rango_presion_kPa": null,
+   "material": "Carcasa de acero con poliuretano",
+   "fuente": "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf ; https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf ; https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf",
+   "fuente_url": [
+    "https://metso.com/globalassets/portfolio/mhc-series/brochure-mhc-3827-10-24-en.pdf",
+    "https://metso.com/globalassets/portfolio/brochure-mhc-3827-07-25-en-web.pdf",
+    "https://www.metso.com/globalassets/insights/ebooks/mo-basics-in-mineral-processing-handbook_lowres.pdf"
+   ],
+   "fuente_ubicacion": "Geometría: brochure MHC, tabla técnica p. 6. Presión y caudal: Handbook ed. 12 sec. 4.18 p. 94.",
+   "advertencia_procedencia": "PROCEDENCIA MIXTA: geometría/peso = Brochure MHC (3827-10-24 y 3827-07-25, tabla p. 6); presión nominal y caudal = Handbook 'Basics in Mineral Processing' Edición 12, sec. 4.18, p. 94. Son ediciones/documentos distintos y sus pesos difieren (handbook MHC-100: 7 kg vs brochure 8 kg; MHC-800: 1125 kg vs 1225 kg). Cuál rige es [NV].",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: se necesitan ≥2 puntos dP–Q publicados; no se encontraron. Vortex y ápex: 'rango de insertos' sin medidas → null (requiere cotización/manual)."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex 40CVX",
+   "Dc_cm": 5.08,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 sin comparar con geometría Arterburn",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex WMD0192 (2016), pp. 8-9: modelo y diámetro nominal en pulgadas",
+   "advertencia_procedencia": "Solo el diámetro nominal viene del brochure. El gráfico caudal–presión (p. 9) es imagen no legible por el extractor.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere el PDF original (gráfico p. 9) o cotización."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex 100CVX",
+   "Dc_cm": 10.16,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 sin comparar con geometría Arterburn",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex WMD0192 (2016), pp. 8-9: modelo y diámetro nominal en pulgadas",
+   "advertencia_procedencia": "Solo el diámetro nominal viene del brochure. El gráfico caudal–presión (p. 9) es imagen no legible por el extractor.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere el PDF original (gráfico p. 9) o cotización."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex 150CVX",
+   "Dc_cm": 15.24,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 sin comparar con geometría Arterburn",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex WMD0192 (2016), pp. 8-9: modelo y diámetro nominal en pulgadas",
+   "advertencia_procedencia": "Solo el diámetro nominal viene del brochure. El gráfico caudal–presión (p. 9) es imagen no legible por el extractor.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere el PDF original (gráfico p. 9) o cotización."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex 250CVX",
+   "Dc_cm": 25.4,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 sin comparar con geometría Arterburn",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex WMD0192 (2016), pp. 8-9: modelo y diámetro nominal en pulgadas",
+   "advertencia_procedencia": "Solo el diámetro nominal viene del brochure. El gráfico caudal–presión (p. 9) es imagen no legible por el extractor.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere el PDF original (gráfico p. 9) o cotización."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex 400CVX",
+   "Dc_cm": 38.1,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 sin comparar con geometría Arterburn",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex WMD0192 (2016), pp. 8-9: modelo y diámetro nominal en pulgadas",
+   "advertencia_procedencia": "Solo el diámetro nominal viene del brochure. El gráfico caudal–presión (p. 9) es imagen no legible por el extractor.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere el PDF original (gráfico p. 9) o cotización."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex 500CVX",
+   "Dc_cm": 50.8,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 sin comparar con geometría Arterburn",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex WMD0192 (2016), pp. 8-9: modelo y diámetro nominal en pulgadas",
+   "advertencia_procedencia": "Solo el diámetro nominal viene del brochure. El gráfico caudal–presión (p. 9) es imagen no legible por el extractor.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere el PDF original (gráfico p. 9) o cotización."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex 650CVX",
+   "Dc_cm": 66.04,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 sin comparar con geometría Arterburn",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex WMD0192 (2016), pp. 8-9: modelo y diámetro nominal en pulgadas",
+   "advertencia_procedencia": "Solo el diámetro nominal viene del brochure. El gráfico caudal–presión (p. 9) es imagen no legible por el extractor.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere el PDF original (gráfico p. 9) o cotización."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex 700CVX",
+   "Dc_cm": 71.12,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 sin comparar con geometría Arterburn",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex WMD0192 (2016), pp. 8-9: modelo y diámetro nominal en pulgadas",
+   "advertencia_procedencia": "Solo el diámetro nominal viene del brochure. El gráfico caudal–presión (p. 9) es imagen no legible por el extractor. El brochure del 700CVX habla de 'rango de 26 pulg' (posible inconsistencia con 650CVX=26\" y 700CVX=28\").",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere el PDF original (gráfico p. 9) o cotización."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex 800CVX",
+   "Dc_cm": 83.82,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición] 1,0 sin comparar con geometría Arterburn",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex WMD0192 (2016), pp. 8-9: modelo y diámetro nominal en pulgadas",
+   "advertencia_procedencia": "Solo el diámetro nominal viene del brochure. El gráfico caudal–presión (p. 9) es imagen no legible por el extractor.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere el PDF original (gráfico p. 9) o cotización."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex CVXT 250 mm",
+   "Dc_cm": 25.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": "20 o 40"
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "con baldosas (tiled)",
+   "fuente": "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet CVXT WMD0183/201609 (copia en franceenvironnement.com, subida 12-03-20): diámetros; razones inlet 0,2–0,33, vortex 0,4–0,5 (por diámetro no se publican)",
+   "advertencia_procedencia": "Copia de terceros del documento de Weir; razones de inlet/vortex no por diámetro; hasta 5 tamaños de ápex sin cifras.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: el gráfico caudal vs altura de operación es imagen."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex CVXT 400 mm",
+   "Dc_cm": 40.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": "20 o 40"
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "con baldosas (tiled)",
+   "fuente": "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet CVXT WMD0183/201609 (copia en franceenvironnement.com, subida 12-03-20): diámetros; razones inlet 0,2–0,33, vortex 0,4–0,5 (por diámetro no se publican)",
+   "advertencia_procedencia": "Copia de terceros del documento de Weir; razones de inlet/vortex no por diámetro; hasta 5 tamaños de ápex sin cifras.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: el gráfico caudal vs altura de operación es imagen."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex CVXT 500 mm",
+   "Dc_cm": 50.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": "20 o 40"
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "con baldosas (tiled)",
+   "fuente": "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet CVXT WMD0183/201609 (copia en franceenvironnement.com, subida 12-03-20): diámetros; razones inlet 0,2–0,33, vortex 0,4–0,5 (por diámetro no se publican)",
+   "advertencia_procedencia": "Copia de terceros del documento de Weir; razones de inlet/vortex no por diámetro; hasta 5 tamaños de ápex sin cifras.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: el gráfico caudal vs altura de operación es imagen."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex CVXT 650 mm",
+   "Dc_cm": 65.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": "20 o 40"
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "con baldosas (tiled)",
+   "fuente": "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet CVXT WMD0183/201609 (copia en franceenvironnement.com, subida 12-03-20): diámetros; razones inlet 0,2–0,33, vortex 0,4–0,5 (por diámetro no se publican)",
+   "advertencia_procedencia": "Copia de terceros del documento de Weir; razones de inlet/vortex no por diámetro; hasta 5 tamaños de ápex sin cifras.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: el gráfico caudal vs altura de operación es imagen."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex CVXT 800 mm",
+   "Dc_cm": 80.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": "20 o 40"
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "con baldosas (tiled)",
+   "fuente": "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet CVXT WMD0183/201609 (copia en franceenvironnement.com, subida 12-03-20): diámetros; razones inlet 0,2–0,33, vortex 0,4–0,5 (por diámetro no se publican)",
+   "advertencia_procedencia": "Copia de terceros del documento de Weir; razones de inlet/vortex no por diámetro; hasta 5 tamaños de ápex sin cifras.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: el gráfico caudal vs altura de operación es imagen."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex CVXT 1000 mm",
+   "Dc_cm": 100.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": "20 o 40"
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "con baldosas (tiled)",
+   "fuente": "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet CVXT WMD0183/201609 (copia en franceenvironnement.com, subida 12-03-20): diámetros; razones inlet 0,2–0,33, vortex 0,4–0,5 (por diámetro no se publican)",
+   "advertencia_procedencia": "Copia de terceros del documento de Weir; razones de inlet/vortex no por diámetro; hasta 5 tamaños de ápex sin cifras.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: el gráfico caudal vs altura de operación es imagen."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex CVXT 1150 mm",
+   "Dc_cm": 115.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": "20 o 40"
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "con baldosas (tiled)",
+   "fuente": "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet CVXT WMD0183/201609 (copia en franceenvironnement.com, subida 12-03-20): diámetros; razones inlet 0,2–0,33, vortex 0,4–0,5 (por diámetro no se publican)",
+   "advertencia_procedencia": "Copia de terceros del documento de Weir; razones de inlet/vortex no por diámetro; hasta 5 tamaños de ápex sin cifras.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: el gráfico caudal vs altura de operación es imagen."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex CVXT 1300 mm",
+   "Dc_cm": 130.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": "20 o 40"
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "con baldosas (tiled)",
+   "fuente": "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet CVXT WMD0183/201609 (copia en franceenvironnement.com, subida 12-03-20): diámetros; razones inlet 0,2–0,33, vortex 0,4–0,5 (por diámetro no se publican)",
+   "advertencia_procedencia": "Copia de terceros del documento de Weir; razones de inlet/vortex no por diámetro; hasta 5 tamaños de ápex sin cifras.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: el gráfico caudal vs altura de operación es imagen."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Weir",
+   "modelo": "Cavex CVXT 1450 mm",
+   "Dc_cm": 145.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": "20 o 40"
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "con baldosas (tiled)",
+   "fuente": "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345",
+   "fuente_url": [
+    "https://www.franceenvironnement.com/document/eng-cavex-cvxt-spec-sheet-pdf-2620757345"
+   ],
+   "fuente_ubicacion": "Spec sheet CVXT WMD0183/201609 (copia en franceenvironnement.com, subida 12-03-20): diámetros; razones inlet 0,2–0,33, vortex 0,4–0,5 (por diámetro no se publican)",
+   "advertencia_procedencia": "Copia de terceros del documento de Weir; razones de inlet/vortex no por diámetro; hasta 5 tamaños de ápex sin cifras.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: el gráfico caudal vs altura de operación es imagen."
+  },
+  {
+   "tipo": "ciclon",
+   "marca": "Multotec",
+   "modelo": "Tornado 660",
+   "Dc_cm": 66.0,
+   "capacidad": null,
+   "factor_geom": 1.0,
+   "factor_geom_nota": "[Suposición]",
+   "geometria": {
+    "inlet_in": null,
+    "overflow_in": null,
+    "vortex_cm": null,
+    "apex_cm": null,
+    "altura_mm": null,
+    "peso_kg": null,
+    "cono_deg": null
+   },
+   "punto_nominal": null,
+   "rango_presion_kPa": null,
+   "material": "carcasa de acero",
+   "fuente": "https://www.miningweekly.com/article/proven-multotec-cyclone-technology-available-as-flange-to-flange-fit-solution-2016-11-15",
+   "fuente_url": [
+    "https://www.miningweekly.com/article/proven-multotec-cyclone-technology-available-as-flange-to-flange-fit-solution-2016-11-15"
+   ],
+   "fuente_ubicacion": "Mining Weekly 15-11-16: 660 mm, encaja flange-to-flange en clusters de 26 pulg",
+   "advertencia_procedencia": "Nota de prensa; sin capacidad ni presión.",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "capacidad=null: requiere cotización."
+  }
+ ]
+}

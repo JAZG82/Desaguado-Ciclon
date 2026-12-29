@@ -1,0 +1,45 @@
+{
+ "version_esquema": 2,
+ "fecha": "29-12-26",
+ "nota": "Canisters/baterías (grupos de ciclones). NO son ciclones individuales y no se usan en el dimensionamiento por ciclón.",
+ "canisters": [
+  {
+   "tipo": "canister",
+   "marca": "Weir",
+   "modelo": "Cavex 40CVX canister",
+   "ciclon_base": "Cavex 40CVX",
+   "Q_m3h_rango": [
+    30,
+    50
+   ],
+   "dP_kPa": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex p. 7",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "Rango de caudal del canister completo; presión no indicada."
+  },
+  {
+   "tipo": "canister",
+   "marca": "Weir",
+   "modelo": "Cavex 100CVX canister",
+   "ciclon_base": "Cavex 100CVX",
+   "Q_m3h_rango": [
+    100,
+    150
+   ],
+   "dP_kPa": null,
+   "fuente": "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf",
+   "fuente_url": [
+    "https://global.weir/globalassets/resources/product-pdfs/cavex/wmd0192-cavex-hydro-broch-a4-20161129-lores.pdf"
+   ],
+   "fuente_ubicacion": "Brochure Cavex p. 7",
+   "estado": "P",
+   "estado_texto": "Probable",
+   "nota": "Rango de caudal del canister completo; presión no indicada."
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "version_esquema": 2,
+ "fecha": "29-12-26",
+ "advertencia": "TODOS los parámetros son SUPUESTOS IMPUTABLES (Jorge no tiene datos del harnero). Sin fuente verificada.",
+ "convencion": "e_i = e_fino + (e_grueso − e_fino)·y'(d_i/d50; α), y' = curva de Lynch; d50 = abertura (imputada) salvo d50_um explícito (propuesta de Alfred). Agua infactible ⇒ ERROR.",
+ "parametros": {
+  "cw_over_pct": {
+   "defecto": 65.0,
+   "sensibilidad": 70.0,
+   "rango": [
+    60.0,
+    80.0
+   ],
+   "unidad": "% sólidos peso del over",
+   "estado": "Suposición",
+   "fuente": null,
+   "nota": "Es ENTRADA: la meta de Jorge es ≥65 %. 70 % como caso de sensibilidad. Anclas (no son datos de harnero): underflow de ciclón de relave 70–80 % peso (Kruyswijk & Kilcullen, Paste 2024); McLanahan alimenta a ≥50 % sólidos."
+  },
+  "abertura_mm": {
+   "defecto": 0.5,
+   "rango": [
+    0.1,
+    1.0
+   ],
+   "unidad": "mm",
+   "estado": "Suposición",
+   "fuente": null,
+   "nota": "Define d50 del harnero (d50 = abertura). Dato real faltante: oferta del proveedor."
+  },
+  "d50_um": {
+   "defecto": null,
+   "rango": null,
+   "unidad": "µm",
+   "estado": "Suposición",
+   "fuente": null,
+   "nota": "Si se imputa, reemplaza a la abertura."
+  },
+  "alfa": {
+   "defecto": 4.0,
+   "rango": [
+    2.0,
+    12.0
+   ],
+   "unidad": "adim.",
+   "estado": "Suposición",
+   "fuente": null,
+   "nota": "Cota de un ensayo de ciclón de laboratorio (911metallurgist); no es dato de harnero."
+  },
+  "e_fino": {
+   "defecto": 0.05,
+   "rango": [
+    0.0,
+    0.3
+   ],
+   "unidad": "fracción al over",
+   "estado": "Suposición",
+   "fuente": null,
+   "nota": "Arrastre de finos al over."
+  },
+  "e_grueso": {
+   "defecto": 0.95,
+   "rango": [
+    0.7,
+    1.0
+   ],
+   "unidad": "fracción al over",
+   "estado": "Suposición",
+   "fuente": null,
+   "nota": "Retención de gruesos en el over."
+  },
+  "capacidad_t_h_m2": {
+   "defecto": null,
+   "rango": null,
+   "unidad": "t/h por m²",
+   "estado": "Suposición",
+   "fuente": null,
+   "nota": "Sin cifra pública verificable; requiere proveedor."
+  }
+ },
+ "modo_destino_underflow": {
+  "opciones": [
+   "sobre_harnero",
+   "cajon_alimentacion"
+  ],
+  "defecto": "sobre_harnero"
+ },
+ "agua_de_lavado_m3h": 0.0
+}

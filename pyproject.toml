@@ -1,0 +1,28 @@
+[project]
+name = "desaguado-ciclon"
+version = "0.1.0"
+description = "Preselección PRELIMINAR de hidrociclones para circuito de desaguado (harnero + 2 baterías). Sin GUI."
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+desaguado = "desaguado.cli:main"
+
+[tool.setuptools]
+packages = ["desaguado", "desaguado.externos", "desaguado.externos.nageswararao", "desaguado.externos.lynchrao"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+extend-exclude = ["tests/test_lr_*.py", "tests/test_nr_*.py", "desaguado/externos"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B"]
+ignore = ["E501", "E701", "E702", "E741"]

@@ -1,0 +1,187 @@
+{
+ "_AVISO": "EJEMPLO DEMOSTRATIVO. Valores IMPUTADOS, NO son datos de planta ni de fabricante. No usar para decidir compras.",
+ "biblioteca": {
+  "extras": [
+   {
+    "marca": "DEMO",
+    "modelo": "DEMO-15",
+    "Dc_cm": 15.0,
+    "factor_geom": 1.0,
+    "capacidad": [
+     {
+      "dP_kPa": 30,
+      "Q_Ls": 2.684
+     },
+     {
+      "dP_kPa": 50,
+      "Q_Ls": 3.465
+     },
+     {
+      "dP_kPa": 90,
+      "Q_Ls": 4.6488
+     }
+    ],
+    "estado": "S",
+    "fixture": true,
+    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+   },
+   {
+    "marca": "DEMO",
+    "modelo": "DEMO-20",
+    "Dc_cm": 20.0,
+    "factor_geom": 1.0,
+    "capacidad": [
+     {
+      "dP_kPa": 30,
+      "Q_Ls": 4.7715
+     },
+     {
+      "dP_kPa": 50,
+      "Q_Ls": 6.16
+     },
+     {
+      "dP_kPa": 90,
+      "Q_Ls": 8.2645
+     }
+    ],
+    "estado": "S",
+    "fixture": true,
+    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+   },
+   {
+    "marca": "DEMO",
+    "modelo": "DEMO-25",
+    "Dc_cm": 25.0,
+    "factor_geom": 1.0,
+    "capacidad": [
+     {
+      "dP_kPa": 30,
+      "Q_Ls": 7.4555
+     },
+     {
+      "dP_kPa": 50,
+      "Q_Ls": 9.625
+     },
+     {
+      "dP_kPa": 90,
+      "Q_Ls": 12.9133
+     }
+    ],
+    "estado": "S",
+    "fixture": true,
+    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+   },
+   {
+    "marca": "DEMO",
+    "modelo": "DEMO-30",
+    "Dc_cm": 30.0,
+    "factor_geom": 1.0,
+    "capacidad": [
+     {
+      "dP_kPa": 30,
+      "Q_Ls": 10.7359
+     },
+     {
+      "dP_kPa": 50,
+      "Q_Ls": 13.86
+     },
+     {
+      "dP_kPa": 90,
+      "Q_Ls": 18.5951
+     }
+    ],
+    "estado": "S",
+    "fixture": true,
+    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+   },
+   {
+    "marca": "DEMO",
+    "modelo": "DEMO-40",
+    "Dc_cm": 40.0,
+    "factor_geom": 1.0,
+    "capacidad": [
+     {
+      "dP_kPa": 30,
+      "Q_Ls": 19.0861
+     },
+     {
+      "dP_kPa": 50,
+      "Q_Ls": 24.64
+     },
+     {
+      "dP_kPa": 90,
+      "Q_Ls": 33.058
+     }
+    ],
+    "estado": "S",
+    "fixture": true,
+    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+   },
+   {
+    "marca": "DEMO",
+    "modelo": "DEMO-51",
+    "Dc_cm": 51.0,
+    "factor_geom": 1.0,
+    "capacidad": [
+     {
+      "dP_kPa": 30,
+      "Q_Ls": 31.0268
+     },
+     {
+      "dP_kPa": 50,
+      "Q_Ls": 40.0554
+     },
+     {
+      "dP_kPa": 90,
+      "Q_Ls": 53.74
+     }
+    ],
+    "estado": "S",
+    "fixture": true,
+    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+   },
+   {
+    "marca": "DEMO",
+    "modelo": "DEMO-61",
+    "Dc_cm": 61.0,
+    "factor_geom": 1.0,
+    "capacidad": [
+     {
+      "dP_kPa": 30,
+      "Q_Ls": 44.387
+     },
+     {
+      "dP_kPa": 50,
+      "Q_Ls": 57.3034
+     },
+     {
+      "dP_kPa": 90,
+      "Q_Ls": 76.8806
+     }
+    ],
+    "estado": "S",
+    "fixture": true,
+    "fuente": "DEMOSTRATIVO FICTICIO (capacidad ∝ Dc², 0,0154 L/s/cm² a 50 kPa); NO es dato de fabricante"
+   }
+  ],
+  "cotizaciones": []
+ },
+ "objetivos": {
+  "d50c1_um": 150,
+  "d50c2_um": 60
+ },
+ "diseno": {
+  "reserva": 0.2,
+  "tolerancia": 0.9,
+  "dP_rango": [
+   30,
+   90
+  ],
+  "escalado_sqrt": false
+ },
+ "caso": {
+  "cw_over_pct": 65.0
+ },
+ "nageswararao": null,
+ "sensibilidad": true
+}
