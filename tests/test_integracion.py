@@ -206,7 +206,7 @@ def test_trazabilidad_cada_constante_tiene_estado_y_fuente():
     from desaguado import trazabilidad as t
     filas = t.tabla()
     assert len(filas) > 40
-    for m, n, v, e, s in filas:
+    for m, n, _v, e, s in filas:
         assert e in ("V", "P", "S", "C") and s, (m, n)
     assert any(f[0] == "Nageswararao" and f[3] == "C" for f in filas)        # los conflictos de exponentes quedan visibles
     assert not any(f[3] == "V" and f[0] in ("Defecto imputado", "Nageswararao") for f in filas)
