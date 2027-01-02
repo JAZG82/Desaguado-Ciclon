@@ -252,15 +252,15 @@ def test_capturas(win, tmp_path):
     win.resize(1180, 900)
     win.tabs.setCurrentWidget(win.pag_entradas)
     win._filas["caso.harnero.apertura_um"][0].setValue(0.5)
-    win.grab().save("/tmp/gui_entradas.png")
+    win.grab().save(str(tmp_path / "gui_entradas.png"))
     win.agregar_demo()
     win.agregar_cotizacion()
     win.tabs.setCurrentWidget(win.pag_biblioteca)
-    win.grab().save("/tmp/gui_biblioteca.png")
+    win.grab().save(str(tmp_path / "gui_biblioteca.png"))
     win.calcular()
     win.esperar_calculo()
-    win.grab().save("/tmp/gui_resultados.png")
-    assert Path("/tmp/gui_resultados.png").stat().st_size > 10000
+    win.grab().save(str(tmp_path / "gui_resultados.png"))
+    assert Path(tmp_path / "gui_resultados.png").stat().st_size > 10000
 
 
 # ---------------- ronda 4: convergencia, cotización vacía, versión, humo
@@ -327,7 +327,7 @@ def test_launcher_humo_subproceso():
 
 
 def test_ci_workflow_y_gitignore():
-    import yaml
+    yaml = pytest.importorskip("yaml")
     wf = yaml.safe_load((RAIZ / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8"))
     assert "build" in wf["jobs"]
     txt = (RAIZ / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
